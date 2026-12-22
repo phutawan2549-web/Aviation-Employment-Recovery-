@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aviation Employment Recovery Simulator</title>
+<style>
+:root{--ink:#203044;--muted:#68788c;--navy:#243b63;--blue:#5578d8;--pink:#f5a6c8;--lav:#eeeaff;--mint:#dff5ed;--bg:#f8f8fc;--line:#e5e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-rounded,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{background:linear-gradient(120deg,#243b63,#667bd5);color:#fff;padding:26px 18px 34px;position:relative;overflow:hidden}
+header:after{content:"✈";position:absolute;right:7%;top:14px;font-size:100px;opacity:.12;transform:rotate(-12deg)}
+.wrap{max-width:1080px;margin:auto}.pill{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:12px 0 8px}header p{max-width:680px;color:#e8edff;margin:0}
+main{max-width:1080px;margin:22px auto;padding:0 16px 44px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px #2c3f6810;margin-bottom:16px}
+h2{margin:0 0 14px;color:var(--navy);font-size:19px}h3{font-size:16px;color:var(--navy);margin:20px 0 8px}
+.sub{color:var(--muted);font-size:13px}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:220px}
+label{font-weight:700;display:block;margin:12px 0 6px}input,textarea{font:inherit;width:100%;padding:12px 13px;border:1px solid #d9deea;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid #dce4ff;border-color:var(--blue)}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 5px 12px #5578d833}
+button.secondary{background:#eef1fa;color:#34466d;box-shadow:none}button.pink{background:#e77eaa}button:disabled{opacity:.45;cursor:not-allowed}
+.center{text-align:center}.hide{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#fff7e8;color:#76551b;font-size:13px;margin-top:12px}
+.success{background:var(--mint);color:#23624d}.step{font-size:12px;color:#7a82a0;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{padding:14px;border-radius:14px;background:#f2f4ff}.metric:nth-child(2){background:#fff0f6}.metric:nth-child(3){background:#eaf8f2}.metric:nth-child(4){background:#fff7e8}.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{font-size:25px;color:var(--navy)}
+.field{margin:12px 0}.fieldhead{display:flex;justify-content:space-between;gap:10px;font-weight:700}.field output{color:var(--blue)}input[type=range]{padding:0;accent-color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.rating{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}.rating label{margin:0;flex:1;min-width:42px}.rating input{position:absolute;opacity:0;pointer-events:none}.rating span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 4px;cursor:pointer;background:#fafbff}.rating input:checked+span{background:var(--lav);border-color:var(--blue);color:#344d9b;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--navy);background:#f5f6fb}
+.progress{height:12px;background:#edf0f8;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#79cbb0,#667bd5);width:0}
+canvas{width:100%;height:240px;border:1px solid var(--line);border-radius:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:16px}}@media(max-width:420px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="pill">ECON408 · ASSIGNMENT 4.2</span><h1>✈️ Aviation Employment<br>Recovery Simulator</h1><p>มาลองจำลองการฟื้นตัวของผู้โดยสารและการจ้างงานในอุตสาหกรรมการบิน พร้อมแบ่งปันความคิดเห็นเพื่อพัฒนาเครื่องมือนี้กันค่ะ</p></div></header>
+<main>
+<section id="welcome" class="card">
+<div class="step">Welcome aboard · ก่อนเริ่มทดลอง</div><h2>ยินดีต้อนรับผู้ร่วมทดลอง 💜</h2>
+<p class="sub">กรุณากรอกข้อมูลเพื่อบันทึกการเข้าร่วมทดลองและป้องกันการนับซ้ำ ข้อมูลนี้จะใช้เพื่อประเมิน Assignment 4.2 เท่านั้น</p>
+<div class="row"><div><label for="studentName">ชื่อ–นามสกุลจริง *</label><input id="studentName" autocomplete="name" placeholder="เช่น อรระวี ใจดี"></div><div><label for="studentId">รหัสนักศึกษา *</label><input id="studentId" inputmode="numeric" autocomplete="off" placeholder="กรอกรหัสนักศึกษา"></div></div>
+<label style="font-weight:500;margin-top:16px"><input id="consent" type="checkbox" style="width:auto;margin-right:8px">ยินยอมให้บันทึกชื่อ รหัสนักศึกษา สถานะการทดลอง และคะแนนประเมินเพื่อใช้ในการเรียนและประเมิน Assignment 4.2</label>
+<div class="notice">โปรดแจ้งผู้ทดลองว่าข้อมูลจะถูกจัดเก็บใน Google Sheets ของผู้จัดทำ และจำกัดการเข้าถึงเฉพาะผู้รับผิดชอบงานวิจัย/รายวิชา ไม่ควรเผยแพร่รายชื่อหรือรหัสนักศึกษาบนหน้าเว็บไซต์สาธารณะ</div>
+<div class="actions"><button id="startBtn">เริ่มทดลองเลย ✨</button></div><p id="startError" class="sub" role="status"></p>
+</section>
+
+<section id="simulator" class="hide">
+<div class="card"><div class="step">Part 1 · Simulation</div><h2>ทดลองปรับสถานการณ์ของคุณ 🛫</h2><p class="sub">ปรับตัวแปรแล้วกดคำนวณ ระบบจะแสดงผลตามสมการ Partial Adjustment</p>
+<div class="row"><div id="inputs"></div><div><h3>ผลการจำลอง</h3><div class="metrics">
+<div class="metric"><span>Passenger Index</span><strong id="outP">—</strong></div><div class="metric"><span>Target Employment</span><strong id="outT">—</strong></div><div class="metric"><span>Adjusted Employment</span><strong id="outE">—</strong></div><div class="metric"><span>Recovery Gap</span><strong id="outGap">—</strong></div></div>
+<p id="meaning" class="notice">ผลลัพธ์จะปรากฏหลังคำนวณ</p><canvas id="chart" width="760" height="250"></canvas></div></div>
+<div class="actions"><button id="calculate">คำนวณสถานการณ์</button><button class="secondary" id="reset">Reset ค่าเริ่มต้น</button><button class="pink" id="finish">เสร็จสิ้นการทดลอง → ประเมินเว็บไซต์</button></div>
+<p id="simMsg" class="sub" role="status"></p></div>
+</section>
+
+<section id="survey" class="card hide"><div class="step">Part 2 · Feedback</div><h2>ขอบคุณที่ร่วมทดลองนะคะ 🌷</h2><p class="sub">ผู้ทดลอง: <b id="who"></b> · กรุณาประเมินหลังใช้งานจริง</p>
+<form id="ratingForm">
+<div id="questions"></div>
+<label for="comment">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</label><textarea id="comment" rows="3" placeholder="อยากให้ปรับปรุงอะไรเพิ่มเติม..."></textarea>
+<div class="actions"><button type="submit">ส่งคะแนนประเมิน 💌</button></div><p id="surveyMsg" class="sub" role="status"></p>
+</form></section>
+
+<section id="thanks" class="card hide center"><div style="font-size:42px">🎉💖</div><h2>ส่งการประเมินเรียบร้อยแล้ว!</h2><p>ขอบคุณที่ช่วยให้โปรเจกต์นี้ดีขึ้นนะคะ</p><p class="sub" id="receipt"></p></section>
+
+<section id="admin" class="card"><div class="step">Organizer view · สรุปผลการทดลอง</div><h2>ภาพรวมผู้ร่วมทดลอง 📊</h2><p class="sub">ตัวเลขจะแสดงข้อมูลที่ดึงจาก Google Sheets เมื่อเชื่อมต่อ Apps Script แล้ว</p>
+<div class="metrics"><div class="metric"><span>เริ่มทดลองแล้ว</span><strong id="startedCount">—</strong></div><div class="metric"><span>ส่งแบบประเมินแล้ว</span><strong id="doneCount">—</strong></div><div class="metric"><span>ยังไม่ประเมิน</span><strong id="pendingCount">—</strong></div><div class="metric"><span>คะแนนเฉลี่ยรวม</span><strong id="averageScore">—</strong></div></div>
+<div style="margin:14px 0"><div class="fieldhead"><span>เป้าหมายผู้ทดลอง 20 คน</span><b id="progressText">0 / 20</b></div><div class="progress"><div id="progressBar"></div></div></div>
+<div class="actions"><button class="secondary" id="refresh">รีเฟรชข้อมูล</button></div><p id="dataStatus" class="sub">ยังไม่ได้เชื่อมต่อฐานข้อมูล</p>
+<div style="overflow:auto"><table><thead><tr><th>ชื่อผู้ทดลอง</th><th>รหัสนักศึกษา</th><th>สถานะ</th><th>คะแนนเฉลี่ย</th></tr></thead><tbody id="participantRows"><tr><td colspan="4">ยังไม่มีข้อมูลจากฐานข้อมูล</td></tr></tbody></table></div>
+<div class="notice">เพื่อความเป็นส่วนตัว ตารางรายชื่อผู้ทดลองควรแสดงเฉพาะเจ้าของงาน/ผู้ประเมิน ไม่ควรเปิดเผยข้อมูลนี้แก่ผู้เข้าชมทั่วไป หากเผยแพร่เว็บไซต์สาธารณะ ให้ซ่อนส่วน Organizer view หรือป้องกันด้วยสิทธิ์เข้าถึง</div>
+</section>
+
+<section class="card"><h2>เกี่ยวกับแบบจำลอง</h2><p><b>E*ₜ = 100 × (Pₜ/100)<sup>β</sup> × (Gₜ/100)<sup>γ</sup></b></p><p><b>Eₜ = Eₜ₋₁ + λ(E*ₜ − Eₜ₋₁)</b></p><p><b>Gapₜ = Pₜ − Eₜ</b></p><p class="sub">β = 0.48 และ γ = 0.22 เป็นค่าที่ใช้ใน Synthetic DGP แบบ Realistic ไม่ใช่ค่าประมาณจากข้อมูลจริง; λ = 0.32 เป็นสมมติฐานเพื่อการจำลอง ไม่ใช่ค่าประมาณเชิงประจักษ์ ผลลัพธ์เป็นดัชนีจำลอง ไม่ใช่จำนวนแรงงานหรือการพยากรณ์เชิงสาเหตุ</p><p><b>ผู้พัฒนา:</b> อรระวี สุทธะ</p></section>
+</main><footer>ECON408 · Aviation Employment Recovery Simulator · Educational use</footer>
+
+<script>
+/* ใส่ URL ของ Google Apps Script Web App หลัง Deploy ในตัวแปรนี้ */
+const API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const defaults={p:120,g:110,b:.48,ga:.22,l:.32,prev:100};
+const labels={p:"Passenger Recovery Index (P)",g:"GDP Index (G)",b:"Passenger Elasticity (β)",ga:"GDP Elasticity (γ)",l:"Adjustment Speed (λ)",prev:"Previous Employment Index (Eₜ₋₁)"};
+const limits={p:[50,200,1],g:[50,200,1],b:[0,1.5,.01],ga:[0,1.5,.01],l:[.05,1,.01],prev:[50,200,1]};
+const $=id=>document.getElementById(id);let participant=null,completedSimulation=false;
+function show(id){["welcome","simulator","survey","thanks"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function buildInputs(){Object.keys(defaults).forEach(k=>{let d=document.createElement("div");d.className="field";d.innerHTML=`<div class="fieldhead"><label for="${k}">${labels[k]}</label><output id="v_${k}">${defaults[k]}</output></div><input type="range" id="${k}" min="${limits[k][0]}" max="${limits[k][1]}" step="${limits[k][2]}" value="${defaults[k]}">`; $("inputs").append(d);$(k).addEventListener("input",()=> $("v_"+k).textContent=["b","ga","l"].includes(k)?Number($(k).value).toFixed(2):$(k).value)})}
+function values(){let v={};Object.keys(defaults).forEach(k=>v[k]=Number($(k).value));return v}
+function model(v){let target=100*Math.pow(v.p/100,v.b)*Math.pow(v.g/100,v.ga),employment=v.prev+v.l*(target-v.prev);return{target,employment,gap:v.p-employment}}
+function draw(vals){let c=$("chart"),x=c.getContext("2d"),base=205,max=Math.max(150,...vals.map(a=>a.v))*1.12;x.clearRect(0,0,c.width,c.height);vals.forEach((a,i)=>{let xx=80+i*225,h=a.v/max*165;x.fillStyle=["#667bd5","#e99abc","#78c5a7"][i];x.fillRect(xx,base-h,125,h);x.fillStyle="#243b63";x.textAlign="center";x.fillText(a.v.toFixed(1),xx+62,base-h-8);x.fillText(a.n,xx+62,base+24)})}
+function calculate(){let v=values(),r=model(v);$("outP").textContent=v.p.toFixed(1);$("outT").textContent=r.target.toFixed(1);$("outE").textContent=r.employment.toFixed(1);$("outGap").textContent=r.gap.toFixed(1);$("meaning").textContent=r.gap>1?"ดัชนีผู้โดยสารสูงกว่าดัชนีการจ้างงานหลังปรับตัว":r.gap< -1?"ดัชนีการจ้างงานสูงกว่าดัชนีผู้โดยสาร":"ดัชนีทั้งสองอยู่ในระดับใกล้เคียงกัน";draw([{n:"Passengers",v:v.p},{n:"Target E*",v:r.target},{n:"Adjusted E",v:r.employment}]);completedSimulation=true;$("simMsg").textContent="คำนวณสำเร็จแล้ว สามารถทดลองปรับค่าเพิ่มเติมหรือกดเสร็จสิ้นได้"}
+async function post(payload){if(!API_URL.startsWith("https://script.google.com/"))return {local:true};let res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});if(!res.ok)throw Error("บันทึกข้อมูลไม่สำเร็จ");return await res.json()}
+async function getData(){if(!API_URL.startsWith("https://script.google.com/"))throw Error("ยังไม่ได้ตั้งค่า Google Apps Script URL");let r=await fetch(API_URL+"?action=summary");if(!r.ok)throw Error("อ่านข้อมูลไม่สำเร็จ");return r.json()}
+$("startBtn").onclick=async()=>{let name=$("studentName").value.trim(),sid=$("studentId").value.trim();if(!name||!sid||!$("consent").checked){$("startError").textContent="กรุณากรอกชื่อ รหัสนักศึกษา และให้ความยินยอมก่อนเริ่ม";return}participant={name,sid,startedAt:new Date().toISOString()};try{await post({action:"start",...participant});$("startError").textContent="" ;show("simulator");}catch(e){$("startError").textContent=e.message+" — โปรดลองอีกครั้ง"}};
+$("calculate").onclick=()=>{calculate()};$("reset").onclick=()=>{Object.keys(defaults).forEach(k=>{$(k).value=defaults[k];$("v_"+k).textContent=defaults[k]});calculate()};
+$("finish").onclick=()=>{if(!completedSimulation){$("simMsg").textContent="กรุณากดคำนวณสถานการณ์อย่างน้อยหนึ่งครั้งก่อนจบการทดลอง";return} $("who").textContent=participant.name;let q=[["easy","เว็บไซต์ใช้งานง่ายเพียงใด?"],["understand","เว็บไซต์ช่วยให้เข้าใจความสัมพันธ์ระหว่างผู้โดยสารกับการจ้างงานเพียงใด?"],["useful","ผลลัพธ์จาก Simulator มีประโยชน์เพียงใด?"],["satisfied","ความพึงพอใจโดยรวม"]];$("questions").innerHTML=q.map(([id,t])=>`<div><label>${t}</label><div class="rating">${[1,2,3,4,5,6,7].map(n=>`<label><input required type="radio" name="${id}" value="${n}"><span>${n}</span></label>`).join("")}</div><div class="sub">1 = น้อยที่สุด · 7 = มากที่สุด</div></div>`).join("");show("survey")};
+$("ratingForm").onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target),scores={easy:+fd.get("easy"),understand:+fd.get("understand"),useful:+fd.get("useful"),satisfied:+fd.get("satisfied")},avg=Object.values(scores).reduce((a,b)=>a+b,0)/4;try{await post({action:"complete",...participant,scores,average:avg,comment:$("comment").value.trim(),completedAt:new Date().toISOString()});show("thanks");$("receipt").textContent="คะแนนเฉลี่ยของคุณ "+avg.toFixed(2)+" / 7";refreshSummary()}catch(err){$("surveyMsg").textContent=err.message+" — ยังไม่ได้ยืนยันการบันทึก กรุณาลองส่งอีกครั้ง"}};
+async function refreshSummary(){try{let d=await getData();$("startedCount").textContent=d.started;$("doneCount").textContent=d.completed;$("pendingCount").textContent=d.pending;$("averageScore").textContent=d.average==null?"—":Number(d.average).toFixed(2);$("progressText").textContent=d.completed+" / 20";$("progressBar").style.width=Math.min(100,d.completed/20*100)+"%";$("participantRows").innerHTML=d.rows.length?d.rows.map(r=>`<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.sid)}</td><td>${r.completed?"เสร็จแล้ว":"เริ่มแล้ว"}</td><td>${r.average==null?"—":Number(r.average).toFixed(2)}</td></tr>`).join(""):'<tr><td colspan="4">ยังไม่มีผู้ทดลอง</td></tr>';$("dataStatus").textContent="อัปเดตข้อมูลจาก Google Sheets แล้ว"}catch(e){$("dataStatus").textContent=e.message+" · Dashboard จะเริ่มแสดงข้อมูลหลังเชื่อมต่อ Google Sheets"}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("refresh").onclick=refreshSummary;buildInputs();calculate();refreshSummary();
+</script>
+</body></html>
